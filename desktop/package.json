@@ -1,0 +1,16 @@
+{
+  "name": "@cuttlefish/desktop",
+  "version": "2.2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "license": "MIT",
+  "description": "The Desktop half of cuttlefish-theme: a pure domain, a painter, and thin adapters. Built into plugin.js.",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "5.9"
+  }
+}
