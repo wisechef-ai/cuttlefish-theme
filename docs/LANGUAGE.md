@@ -51,7 +51,7 @@ The label is what the status-bar strip says in words.
 
 ## The five pattern kinds
 
-`mottle`, `clouds`, `zebra`, `blanch`, `eyespot` — the whole visual vocabulary. Resting is a **calm mottle**, working is **slow passing clouds**, needs you is **high-contrast zebra stripes**, error is **blanching to pale**, finished-unseen is **one dark eye-spot**. Clouds and zebra stripes run along one of the four canonical orientations (0/45/90/135°), which is part of what lets the acceptance tests tell them apart by reading pixels.
+`mottle`, `clouds`, `zebra`, `blanch`, `eyespot` — the whole visual vocabulary. Resting is a **calm mottle**, working is **slow passing clouds**, needs you is **high-contrast zebra stripes**, error is **blanching to pale**, finished-unseen is **one eye**. Clouds and zebra stripes run along one of the four canonical orientations (0/45/90/135°), which is part of what lets the acceptance tests tell them apart by reading pixels.
 
 A **pattern** is a kind plus three dials: `{base, density, contrast, scale}`. Ranges: `density` 0.25–4, `contrast` 0–2, `scale` 0.25–4; all default to 1.
 
@@ -78,7 +78,6 @@ Rules the pictures obey:
 5. **The skin never smothers text.** Under the reading column the sacs contract to under half the ink of the margins; under the composer there are none.
 6. **Whole or not at all.** Where the skin shows it covers the pane from edge to edge, on every theme.
 7. **A seen, finished session is resting.** The eye appears only while a finished turn is unseen.
-
 
 ## Remapping and adding states
 
@@ -150,7 +149,7 @@ Each skin is drawn once, in a worker, and shown as an image. All that moves is a
 
 **From the Python half** (needs `cuttlefish-theme` in `plugins.enabled`): five observer hooks — approval pre/post, human-input request/resolved, API-request error — become two plugin events, `plugin.cuttlefish-theme.needs_you` and `plugin.cuttlefish-theme.error`, and the Desktop asks the half's `/health` route whether it is there. The events carry session identity and state only; never prompt, command or error text.
 
-**By polling** (the fallback, Python half off or unknown): the Desktop asks for `session.active_list` every 3–10 seconds, and only while it has no healthy Python half.
+**By polling** (the fallback, Python half off or unknown): the Desktop asks for `session.active_list` every few seconds, and only while it has no healthy Python half.
 
 Semantics the tests pin:
 

@@ -1,101 +1,126 @@
-# cuttlefish-theme
+# Cuttlefish for Hermes Desktop
 
-Each of your [Hermes](https://github.com/NousResearch/hermes-agent) Desktop sessions keeps its own hue, and its state speaks in skin patterns — so a glance at the sidebar tells you which session is which, and which one is blocked on you.
+[![Hermes 1.0.4 or later](https://img.shields.io/badge/Hermes-1.0.4%2B-2b6cb0)](#requirements)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-![A Hermes Desktop with cuttlefish-theme](docs/img/hero.png)
+**Four agents are running. Which one needs you?**
 
-One plugin in two halves: a Desktop plugin that paints the surfaces you see, and a small Python half that turns approval, clarify and error hooks into plugin events so "needs you" reaches the Desktop the moment it happens. The classic CLI gets a static colour skin — explicit, opt-in, unanimated.
+A cuttlefish talks with its skin. This plugin gives [Hermes](https://github.com/NousResearch/hermes-agent) Desktop one: every chat has its own colour, and the pattern shows what its agent is doing.
 
-## Learn the language in 10 seconds
+[![Four chats side by side. The striped one is waiting for approval; after one click its skin calms down. Then the other patterns: clouds for working, pale for failed, an eye for finished.](docs/img/film.webp)](https://github.com/wisechef-ai/cuttlefish-theme/releases/download/v2.2.0/cuttlefish-theme-2.2.0.mp4)
 
-| state | pattern | row mark (24×16 chip) | what it means |
-|---|---|---|---|
-| `resting` | calm mottle | one small, soft oval | idle; the session's quiet hue |
-| `working` | slow passing clouds | a large solid cloud, flat bottom | busy; leave it alone |
-| `needs you` | high-contrast zebra stripes | a **filled** chip cut by two bold bars (loudest) | blocked on your answer (approval or clarify) |
-| `error` | blanching to pale | a pale **grey hollow square** with a big missing corner (no hue left) | something failed — an errored turn or model call |
-| `finished` (unseen) | one eye | an open eye with one dark pupil | a turn completed in a session you are not looking at |
+*Real app, real agent, sped up. The opening wall is four recordings edited together. [Watch it with sound (23 s)](https://github.com/wisechef-ai/cuttlefish-theme/releases/download/v2.2.0/cuttlefish-theme-2.2.0.mp4).*
 
-![The five marks on light and dark](docs/img/marks.png)
+## The language
 
-Behind the chat, the same five patterns are painted as living skin: thousands of pigment sacs, each always in the same place, that open and close. It is calm under the text, sinks away under the composer, and is richest in the margins.
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Skin&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it means |
+|:---:|---|
+| <img src="docs/img/needs-you.webp" width="220" alt="Bold diagonal stripes"> | **Stripes: needs you**<br>The agent is waiting for your approval or your answer. |
+| <img src="docs/img/working.webp" width="220" alt="Bright clouds over a dark skin"> | **Clouds: working**<br>A turn is running. Leave it alone. |
+| <img src="docs/img/error.webp" width="220" alt="A grey skin with no colour left"> | **Pale: error**<br>A turn or a model call failed. |
+| <img src="docs/img/finished.webp" width="220" alt="One eye on a quiet skin"> | **An eye: finished**<br>It finished while you were in another chat. The eye goes when you look. |
+| <img src="docs/img/resting.webp" width="220" alt="A calm mottled skin"> | **Mottle: resting**<br>Nothing is happening. |
 
-Hue is **which session** — its identity, held for the session's life. Pattern and brightness are **its state**. A state change never touches the hue.
-
-The full vocabulary — signals, precedence, adding your own states, motion — is in [docs/LANGUAGE.md](docs/LANGUAGE.md).
-
-## Where it shows
-
-- **Sidebar row swatches** — every session at a glance: one small state glyph per session row (the pictures in the table above), in that session's hue. The shape is the state; the hue is the session.
-- **Every open chat**: a skin of its own behind the conversation, tiles included, over your own background colour. Clouds pass over it while the session works; a state change runs across it as one wave from the composer.
-- **The status bar**: the focused session's state in words (`resting`, `working`, `needs you`, `error`).
-- **A theme, if you want it**: *Cuttlefish* in **Settings → Appearance**, deep water and sepia, light and dark. The skin works over any other theme too.
-
-All of it sits **beside** core's own amber/emerald status dots. The plugin never hides or replaces them, and never switches your theme or accent colour: picking *Cuttlefish* is up to you.
-
-## Motion
-
-- `still` (default) — at rest, nothing moves. Slow passing clouds run only while the session is working, and a state change is one wave of 1.4 seconds.
-- `alive` — a faint cloud passes at rest as well.
-- `off` — static frames only, nothing animates.
-
-The plugin honours `prefers-reduced-motion`: under it, nothing animates regardless of config. The skins are finished images, drawn once in a worker; what moves is a mask over them, run by CSS. The plugin has no animation loop.
+**The colour is the chat. The pattern is the state.** A chat keeps its colour for life; only an error drains it. All five pictures above are the same chat.
 
 ## Install
 
+### In Hermes Desktop
+
+1. Open **Hermes Market** and press **+** (*Install from Git*) at the top right.
+2. Paste `https://github.com/wisechef-ai/cuttlefish-theme`, then choose **Review repository** and **Install**.
+
+That's all: it turns on right away. It also works when your Desktop is connected to Hermes on another machine.
+
+Hermes marks the plugin as *Unverified* because it isn't from the reviewed catalog. The code is all here if you want to read it first. In the classic layout, Hermes Market is called **Capabilities**.
+
+### In a terminal
+
+If Hermes and the Desktop run on the same computer:
+
 ```bash
-hermes plugins install wisechef-ai/cuttlefish-theme
+hermes plugins install wisechef-ai/cuttlefish-theme --enable
+hermes gateway restart
 ```
 
-1. Enable the Desktop plugin in **Settings → Plugins** (`cuttlefish-theme`).
-2. For the Python half, run `hermes plugins enable cuttlefish-theme`. It makes "needs you" arrive in real time and serves your settings. Without it, the Desktop polls the session list every few seconds and uses the default settings.
+Then switch **Cuttlefish** on in **Hermes Market → Installed**.
 
-If your Desktop connects to Hermes on another machine, install the plugin there too: that is where the Python half runs.
+### Requirements
 
-Classic CLI (optional):
+Hermes 1.0.4 or later. Tested on 1.1.2.
 
-```bash
-hermes cuttlefish skin                      # install the static colour skin (explicit, never auto-selected)
-hermes config set display.skin cuttlefish   # then select it yourself
-hermes cuttlefish doctor                    # version, config location, settings summary, warnings, skin state
-hermes cuttlefish legend                    # the vocabulary, as your config resolves it right now
-```
+## Where you see it
+
+- **Behind every open chat**, side-by-side chats included. The skin is calm under the text and empty under the composer. When the state changes, a wave crosses it.
+- **In the sidebar**: a small mark on every row, in that chat's colour. The shapes differ too, so you don't need the colour to read them.
+- **In the status bar**: the state of the current chat, in words.
+- **As a theme, if you want one**: *Cuttlefish*, light and dark, under **Settings → Appearance**. The skin works over any other theme, and the plugin never changes yours.
+
+![The sidebar marks in a light, a dark and a Nord theme: a small oval, a cloud, a striped chip, a broken grey square and an eye](docs/img/marks.png)
+
+*From top to bottom: resting, working, needs you, error, finished.*
 
 ## Settings
 
-Config file only — there is no settings UI. Everything lives under `plugins.entries.cuttlefish-theme.settings` in `<hermes home>/config.yaml`, and an edit applies **without a restart**: the Desktop re-reads the file when it changes.
+Change how loud it is and how much it moves:
+
+```bash
+hermes plugins config cuttlefish-theme
+```
+
+Or edit `plugins.entries.cuttlefish-theme.settings` in `config.yaml`. Changes apply without a restart.
 
 ```yaml
 plugins:
   entries:
     cuttlefish-theme:
       settings:
-        intensity: 1.2        # 0..2: how loud the skin is. 1 is as designed, 0 switches the skin behind the chat off (the marks stay)
-        motion: still          # still | alive | off
+        intensity: 0.7          # 0 to 2. 1 is as designed; 0 leaves only the marks and the status bar
+        motion: still           # still | alive | off
         states:
-          # remap a preset — any field you give replaces its default
-          needs_you:
-            pattern: mottle
-          # add a state — a signal, a known pattern, a priority
-          compacting:
+          finished_unseen: null # remove a state you don't want
+          compacting:           # or add your own
             when: compacting
-            pattern: zebra
-            priority: 50
+            pattern: clouds
+            priority: 70
             label: compacting
 ```
 
-The rules are the same in both halves (they share one set of test vectors): a rejected field keeps its default; a new state or pattern that lacks a valid required field is dropped whole; `null` removes a preset (the `resting` state cannot be removed); every miss produces a warning, never a crash. `hermes cuttlefish doctor` prints a summary and any warnings; `hermes cuttlefish legend` prints every state as your config resolves it. Keys and semantics: [contract/README.md](contract/README.md) and `contract/config-vectors.json`.
+| `motion` | What moves |
+|---|---|
+| `still` (default) | One wave when the state changes, and clouds while the agent works. At rest, nothing. |
+| `alive` | A faint cloud passes at rest too. |
+| `off` | Nothing. |
 
-## Privacy and safety
+If your system asks for reduced motion, nothing moves, whatever the setting.
 
-- **No connections of its own.** The plugin talks only to the Hermes your Desktop is connected to.
-- **No core override.** The Desktop half uses the plugin SDK only (`@hermes/plugin-sdk`, `react`, `react/jsx-runtime`) and never reaches into core's DOM; its one stylesheet paints behind the chat and, where it does, clears the default theme's own sheet under the transcript; the Python half writes no core attributes.
-- **State, never text.** The Python half broadcasts session state only — never prompt, command or error text, which is where secrets live.
+A wrong value never breaks anything: it is ignored, and `hermes cuttlefish doctor` tells you why. All signals, patterns and rules are in [the language guide](docs/LANGUAGE.md).
 
-## Requirements
+## Privacy and performance
 
-- Hermes 1.0.4 or later. Tested on 1.1.2.
-- The Desktop surfaces need the Hermes Desktop; the classic-CLI skin works everywhere else.
+- **It shares state, never text.** The part beside the agent reports that a chat is waiting or has failed. It never sends your prompts, commands or error messages.
+- **It makes no connections of its own.** It talks only to the Hermes your Desktop is connected to.
+- **It paints behind the chat.** It uses the public plugin SDK, and its stylesheet can't cover, move or recolour the conversation. The tests check every rule in it.
+- **It draws each skin once**, in a background worker. After that only a CSS mask moves; there is no animation loop.
+
+## If you don't see it
+
+1. Check that **Cuttlefish** is on in **Hermes Market → Installed**.
+2. Restart Hermes.
+3. Run `hermes cuttlefish doctor` on the machine where Hermes runs. It prints the version, your settings and any warnings.
+
+The plugin has two parts: one runs in the Desktop, one beside the agent. Without the agent part you still get the skins, with the default settings. "Needs you" can then take a few seconds longer to appear.
+
+To remove the plugin, use **Hermes Market → Installed**, or run `hermes plugins remove cuttlefish-theme`.
+
+## In the classic terminal
+
+There is a matching colour skin for the Hermes CLI. It doesn't move and doesn't show states.
+
+```bash
+hermes cuttlefish skin
+hermes config set display.skin cuttlefish
+```
 
 ## Development
 
@@ -105,8 +130,6 @@ make test     # lint, unit tests, acceptance contract
 make build    # desktop/src -> desktop/plugin.js
 ```
 
-The [acceptance contract](contract/README.md) says what the plugin promises. See [CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](CONTRIBUTING.md) has the ground rules, and the [acceptance contract](contract/README.md) says what the plugin promises. Found a security problem? See [SECURITY.md](SECURITY.md).
 
-## License
-
-MIT — see [LICENSE](LICENSE).
+Made by [WiseChef](https://wisechef.ai). [MIT license](LICENSE).
